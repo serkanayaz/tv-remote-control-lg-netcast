@@ -1,5 +1,7 @@
 # TV Remote Control For LG Netcast
 
+🌐 **English** | [Türkçe](README.tr.md)
+
 > **Web-based remote control for LG Smart TVs** running the Netcast platform (2012–2014 models). Control your LG TV from any device on your local network — phone, tablet, or desktop browser — using a clean REST API built on the **ROAP (Remote Operation Access Protocol)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
