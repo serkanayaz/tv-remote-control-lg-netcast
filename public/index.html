@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="manifest" href="manifest.json">
+  <title>TV Remote Control For LG Netcast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Durum barı -->
+  <header id="header">
+    <div class="status">
+      <span id="status-dot" class="dot offline"></span>
+      <span id="status-text" data-i18n="status.no_connection">Bağlantı yok</span>
+    </div>
+    <button id="btn-connect" class="btn-sm" data-i18n="btn.connect">Bağlan</button>
+  </header>
+
+  <!-- Bilgi paneli -->
+  <section id="info-panel" class="panel">
+    <div class="info-row">
+      <div class="info-item">
+        <label data-i18n="label.channel">Kanal</label>
+        <span id="current-channel">--</span>
+      </div>
+      <div class="info-item">
+        <label data-i18n="label.volume">Ses</label>
+        <div class="volume-bar-wrap">
+          <div id="volume-bar" class="volume-bar" style="width:0%"></div>
+        </div>
+        <span id="volume-level">--</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kumanda sekmesi -->
+  <section id="tab-remote" class="tab-content active">
+    <!-- D-pad -->
+    <div class="dpad-container">
+      <div class="dpad">
+        <button class="dpad-btn up" data-key="up">&#9650;</button>
+        <button class="dpad-btn left" data-key="left">&#9664;</button>
+        <button class="dpad-btn ok" data-key="ok">OK</button>
+        <button class="dpad-btn right" data-key="right">&#9654;</button>
+        <button class="dpad-btn down" data-key="down">&#9660;</button>
+      </div>
+    </div>
+
+    <!-- Nav butonları (2x2) -->
+    <div class="nav-grid">
+      <button class="btn" data-key="back" data-i18n="btn.back">Geri</button>
+      <button class="btn" data-key="home" data-i18n="btn.home">Ana Sayfa</button>
+      <button class="btn" data-key="menu" data-i18n="btn.menu">Menü</button>
+      <button class="btn" data-key="exit" data-i18n="btn.exit">Çıkış</button>
+    </div>
+
+    <!-- Ses & Kanal - Kompakt -->
+    <div class="vol-ch-row">
+      <div class="vol-ch-group">
+        <span class="group-label" data-i18n="label.vol_group">Ses</span>
+        <button class="vol-ch-btn" data-action="volume-up">+</button>
+        <button class="vol-ch-btn mute-btn" id="btn-mute" data-key="mute" data-i18n="btn.mute">Sessiz</button>
+        <button class="vol-ch-btn" data-action="volume-down">&minus;</button>
+      </div>
+      <div class="vol-ch-group">
+        <span class="group-label" data-i18n="label.ch_group">Kanal</span>
+        <button class="vol-ch-btn" data-key="channel_up">+</button>
+        <button class="vol-ch-btn" data-key="prev_channel" data-i18n="btn.prev_channel">Önceki</button>
+        <button class="vol-ch-btn" data-key="channel_down">&minus;</button>
+      </div>
+    </div>
+
+    <!-- Renkli tuşlar -->
+    <div class="btn-row colors">
+      <button class="btn color-red" data-key="red"></button>
+      <button class="btn color-green" data-key="green"></button>
+      <button class="btn color-yellow" data-key="yellow"></button>
+      <button class="btn color-blue" data-key="blue"></button>
+    </div>
+
+    <!-- Sistem -->
+    <div class="btn-row">
+      <button class="btn" data-key="ext_input" data-i18n="btn.ext_input">Giriş</button>
+      <button class="btn" data-key="apps" data-i18n="btn.apps">Apps</button>
+      <button class="btn" data-key="info" data-i18n="btn.info">Bilgi</button>
+      <button class="btn btn-danger" id="btn-power" data-i18n="btn.power">Kapat</button>
+    </div>
+  </section>
+
+  <!-- Kanallar sekmesi -->
+  <section id="tab-channels" class="tab-content">
+    <input type="text" id="channel-search" data-i18n-placeholder="placeholder.channel_search" placeholder="Kanal ara...">
+    <div id="channel-list" class="channel-list"></div>
+  </section>
+
+  <!-- Numpad sekmesi -->
+  <section id="tab-numpad" class="tab-content">
+    <div class="numpad">
+      <button class="btn num" data-key="1">1</button>
+      <button class="btn num" data-key="2">2</button>
+      <button class="btn num" data-key="3">3</button>
+      <button class="btn num" data-key="4">4</button>
+      <button class="btn num" data-key="5">5</button>
+      <button class="btn num" data-key="6">6</button>
+      <button class="btn num" data-key="7">7</button>
+      <button class="btn num" data-key="8">8</button>
+      <button class="btn num" data-key="9">9</button>
+      <button class="btn num" data-key="dash">-</button>
+      <button class="btn num" data-key="0">0</button>
+      <button class="btn num" data-key="back">&#9003;</button>
+    </div>
+    <div class="quick-channel">
+      <input type="text" id="quick-channel-input" data-i18n-placeholder="placeholder.channel_num" placeholder="Kanal no..." maxlength="4">
+      <button class="btn" id="btn-go-channel" data-i18n="btn.go_channel">Git</button>
+    </div>
+  </section>
+
+  <!-- Medya sekmesi -->
+  <section id="tab-media" class="tab-content">
+    <div class="media-grid">
+      <button class="btn media" data-key="rew">&#9194;</button>
+      <button class="btn media play" data-key="play">&#9654;</button>
+      <button class="btn media" data-key="ff">&#9193;</button>
+      <button class="btn media" data-key="skip_rew">&#9198;</button>
+      <button class="btn media pause" data-key="pause">&#9208;</button>
+      <button class="btn media" data-key="skip_ff">&#9197;</button>
+      <button class="btn media stop" data-key="stop">&#9209;</button>
+      <button class="btn media" data-key="rec" data-i18n="media.rec" data-i18n-prefix="&#9210; ">&#9210; Kayıt</button>
+      <button class="btn media" data-key="rec_list" data-i18n="media.rec_list">Kayıtlar</button>
+    </div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn" data-key="text" data-i18n="media.teletext">Teletekst</button>
+      <button class="btn" data-key="subtitle" data-i18n="media.subtitle">Altyazı</button>
+      <button class="btn" data-key="epg" data-i18n="media.guide">TV Rehberi</button>
+      <button class="btn" data-key="program_list" data-i18n="media.program">Program</button>
+    </div>
+  </section>
+
+  <!-- Ayarlar sekmesi -->
+  <section id="tab-settings" class="tab-content">
+    <div class="settings-form">
+      <div class="setting-row">
+        <label data-i18n="settings.language">Dil</label>
+        <select id="cfg-lang">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label data-i18n="settings.tv_ip">TV IP</label>
+        <input type="text" id="cfg-tv-ip">
+      </div>
+      <div class="setting-row">
+        <label data-i18n="settings.tv_pin">TV PIN</label>
+        <input type="text" id="cfg-tv-pin">
+      </div>
+      <button class="btn btn-save" id="btn-save-config" data-i18n="btn.save">Kaydet</button>
+      <div id="config-msg" class="config-msg"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Tab Bar -->
+  <nav id="tabs">
+    <button class="tab active" data-tab="remote">
+      <span class="tab-icon">&#128250;</span>
+      <span data-i18n="tab.remote">Kumanda</span>
+    </button>
+    <button class="tab" data-tab="channels">
+      <span class="tab-icon">&#128218;</span>
+      <span data-i18n="tab.channels">Kanallar</span>
+    </button>
+    <button class="tab" data-tab="numpad">
+      <span class="tab-icon">&#128290;</span>
+      <span data-i18n="tab.numpad">Numpad</span>
+    </button>
+    <button class="tab" data-tab="media">
+      <span class="tab-icon">&#9654;</span>
+      <span data-i18n="tab.media">Medya</span>
+    </button>
+    <button class="tab" data-tab="settings">
+      <span class="tab-icon">&#9881;</span>
+      <span data-i18n="tab.settings">Ayarlar</span>
+    </button>
+  </nav>
+
+  <!-- Power Modal -->
+  <div id="power-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 data-i18n="modal.power_title">TV Kapatılsın mı?</h3>
+      <p data-i18n="modal.power_desc">TV kapatıldıktan sonra ağ üzerinden tekrar açılamaz. Fiziksel kumanda veya TV üzerindeki güç düğmesi gerekir.</p>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" id="modal-cancel" data-i18n="modal.cancel">İptal</button>
+        <button class="btn btn-confirm" id="modal-confirm" data-i18n="modal.confirm">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "tv-remote-control-lg-netcast",
+  "version": "1.0.0",
+  "description": "Web-based remote control for LG Netcast Smart TVs via ROAP protocol",
+  "main": "src/index.js",
+  "author": "Serkan AYAZ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AYSerkan/tv-remote-control-lg-netcast.git"
+  },
+  "keywords": [
+    "lg",
+    "tv",
+    "remote-control",
+    "netcast",
+    "roap",
+    "smart-tv",
+    "rest-api"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "fast-xml-parser": "^4.5.0",
+    "ws": "^8.18.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0",
+    "supertest": "^7.0.0"
+  }
+}

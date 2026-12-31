@@ -1,0 +1,9 @@
+services:
+  tv-remote-control-lg-netcast:
+    build: .
+    container_name: tv-remote-control-lg-netcast
+    restart: unless-stopped
+    ports:
+      - "3300:3300"
+    env_file:
+      - .env
